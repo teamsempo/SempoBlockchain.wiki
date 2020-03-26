@@ -40,13 +40,13 @@ TODO
 
 5. Set a password. Make sure you choose something with plenty of entropy, and don't forget it!
 
-6. On the next page, set the security group to the one noted in _Create Application and Worker_
+6. Set the security group to the one noted in _Create Application and Worker_
 
-7. Set the database name to `sempo_app`
+7. Set the database to be publicly accessible (we use this temporarily for setup)
 
-8. Launch
+7. Launch
 
-9. Once launched, record down the endpoint name.
+8. Once launched, record down the endpoint name.
 
 ## Set up Redis Message Broker
 1. Navigate to elasticache
@@ -63,7 +63,13 @@ TODO
 
 1. With the security group noted in _Create Application and Worker_, note the group id
 2. Open up inbound ports for postgres (5432) redis (6379), http (80) with the source being the security group’s own id
+3. Open up an an inbound port for postres (5432) pointing to your local IP
 
+## Create database tables
+
+1. Log into the RDS Server using your chosen credentials and preferred interface (such as PGADMIN or PSQL)
+2. Create a database called `app`
+3. Create a database called `eth_worker`
 
 ## Create config and secrets files:
 ### A Note on configs and secrets 
@@ -83,8 +89,10 @@ In order to quickly generate the necessary secrets to launch the platform, `/con
 For reasonable general settings for `specific config` files, see `/config_files/public/local_config.ini`
 
 ### For deployment
-For the `specific config` file, set the:
-
+1. For the `specific config` file, set:
+   - `[APP] deployment_name` to the deployment name, for example `acme`
+   - `[DATABASE] host` to the RDS endpoint name noted down
+   - `
 
 
 
