@@ -25,6 +25,7 @@ Platforms would not generally be subject to securities legislation if:
 The reason behind this logic is that following the immediate delivery of the asset, the user is not exposed to insolvency risk, fraud risk, performance risk or proficiency risk posed by the platform. In addition, without the immediate delivery, the used does not technically possess the asset, rather a right to the asses, which in turn is a definition of a derivative. 
 
 **Money Service Business (MSB) / Money Remittance Operations**
+
 It should be noted that many jurisdictions agree that accepting and transmitting anything of value that substitutes for currency normally makes a company a money transmitter, or a money service business. Overall, in many countries, given the broad wording and conservative reading of the money transfer legislation, and the wide interpretative powers of regulators in regards to what money or monetary value mean, there are always risks that issuing and using CICs may be seen as carrying on a licensable activity. Generally, it would entail obtaining a security consisting of a surety bond, getting ready for an on-site visit, passing the Fit and Proper test for key senior officers, and ensuring operations manuals are all in place (Accounting procedures, Management Information System, internal audit and controls, Anti-Money Laundering and Counter-Terrorism Financing (AML/CTF), data protection, risk management policies, etc.).
 
 In general, MSBs must comply with verification, record keeping, reporting and transaction monitoring requirements under the local regulations. Examples of these requirements include the filing of reports relating to currency in excess of USD$10,000 equivalent received in a trade or business, whenever applicable, general record keeping maintenance, and filing suspicious activities to the regulator. 
@@ -49,7 +50,7 @@ There are generally five required elements of a compliance program:
     * _Transaction reporting_ requirements, including all applicable report types, including, for example, the filing of suspicious transaction reports, terrorist property reports and large cash transactions reports.
 3. A **risk assessment** of your business activities and relationships,
 4. The development and maintenance of a **written ongoing compliance training program** for employees, agents, and others authorized to act on your behalf; and
-5. The institution and documentation of an effectiveness review of your compliance program (policies and procedures, risk assessment and training program) on a regular basis for the purpose of testing its overall effectiveness.
+5. The institution and documentation of an **effectiveness review** of your compliance program (policies and procedures, risk assessment and training program) on a regular basis for the purpose of testing its overall effectiveness.
 
 The level of detail and sophistication of your compliance program must reflect the size, complexity, structure and risk of exposure of your business to money laundering and terrorist activity financing as determined by the senior executives together with the risk or compliance officer.
 
