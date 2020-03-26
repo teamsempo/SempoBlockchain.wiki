@@ -107,3 +107,5 @@ For reasonable general settings for `specific config` files, see `/config_files/
 3. For the `common secrets` file, set the AWS `ses_key_id` and `ses_secret` to keys obtained for [Amazon SES](https://aws.amazon.com/ses/)
 
 4. Upload the configs and secrets files to your secret bucket
+
+5. Reboot the app. You should now be able to create an account
