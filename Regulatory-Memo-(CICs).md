@@ -57,6 +57,8 @@ We encourage all CIC and platform operators to consult with their legal counsel 
 
 Quite often, in the absence of the ruling law that would apply specifically to the synthetic asset businesses, regulators organize Regulatory Sandboxes - an initiative to support fintech businesses seeking to offer innovative products, services and applications in the respective jurisdiction. It allows firms to register and/or obtain exemptive relief from certain requirements, under a faster and more flexible process than through a standard application, in order to test their products, services and applications throughout the local. 
 
+***
+
 **DISCLAIMER:**
 _The material included in this memo is produced by Sempo. It is designed and intended to provide general information in summary form on the topic of Community Inclusion Currencies and open-source software under GPL-v3 License, for general informational purposes only._
 
@@ -64,3 +66,4 @@ _The contents do not constitute legal advice, are not intended to be a substitut
 
 _You should seek legal advice or other professional advice in relation to any particular matters you or your organisation may have._
 
+Date last updated: 26th March 2020
