@@ -67,9 +67,11 @@ TODO
 
 ## Create database tables
 
-1. Log into the RDS Server using your chosen credentials and preferred interface (such as PGADMIN or PSQL)
+1. Log into the RDS Server using your chosen credentials (the host is the rds endpoint) and preferred interface (such as PGADMIN or PSQL)
 2. Create a database called `app`
 3. Create a database called `eth_worker`
+4. Set the RDS to no longer be publicly accessible
+5. Remove your IP from the security group
 
 ## Create config and secrets files:
 ### A Note on configs and secrets 
@@ -92,27 +94,16 @@ For reasonable general settings for `specific config` files, see `/config_files/
 1. For the `specific config` file, set:
    - `[APP] deployment_name` to the deployment name, for example `acme`
    - `[DATABASE] host` to the RDS endpoint name noted down
-   - `
+   - `[DATABASE] database` to `app`
+   - `[DATABASE] eth_database` to `eth_worker`
+   - `[REDIS] uri` to the primary redis endpoint recorded
+   - `[ETHEREUM] http_provider` to an http RPC endpoint (you can easily obtain one from [infura](https://infura.io/))
+   - `[ETHEREUM] contract_address` to the address of the ERC20 token that you wish to use as the base reserve
 
+2. For the `specific secrets` file, set:
+   - `[DATABASE] password` to the database password noted down
+   - `[DATABASE] user` to `postgres`
 
+3. For the `common secrets` file, set the AWS `ses_key_id` and `ses_secret` to keys obtained for [Amazon SES](https://aws.amazon.com/ses/)
 
-Upload the settings file to the s3 bucket “ctp-prod-secrets”
-Set encryption to AWS-KMS master key production_secrets
-Reboot or redeploy the app. It should now allow you to create an account
-Assign twilio number to the platform:
-Go to twilio and choose ‘Phone numbers’ under the supernetwork section in the sidebar
-Create a number with sms access
-Under that number’s settings, set the inbound message webhook to https://[deployment_name].sempo.ai/api/sms/
-Deploy the smart contract:
-Go to https://remix.ethereum.org/
-Paste in the SmartContract.sol file found in the top level directory of the project
-In the SempoCredit contract constructor, set the name to: SempoCredit_[Deployment_name]_[Deployment_location]_v[version]
-Eg SempoCredit_acme_prod_v0
-Deploy the smart contract to the relevant network
-Add the chain id (3 for ropsten), contract address, owner address and owner private key to the config file.
-Reupload the config file to s3
-Hook up the org delegator
-Open SempoMultiOrgDelegator
-In app.py, edit the host list to include the host endpoint and deployment name
-Run: chalice deploy --profile=eb-cli --stage prod
-
+4. Upload the configs and secrets files to your secret bucket
