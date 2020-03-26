@@ -43,10 +43,10 @@ There are generally five required elements of a compliance program:
 
 1. The appointment of a person who is responsible for the implementation of the compliance program - **compliance officer**;
 2. The development and application of written **compliance policies and procedures** that are kept up-to-date, that includes:
-  * _Know your client requirements_ - verifying client identity, and ensuring all required sanction and terrorist list screens have been implemented, (this can include using e-Verification services such as Trulioo, Jumio etc).
-  * _Ongoing monitoring and other special measures_ are implemented based on the business risk assessment (enhanced measures to verify the identity, enhanced measures to conduct ongoing monitoring and any other enhanced measures to mitigate the risks identified).
-  * _Record keeping requirements._
-  * _Transaction reporting_ requirements, including all applicable report types, including, for example, the filing of suspicious transaction reports, terrorist property reports and large cash transactions reports.
+    * _Know your client requirements_ - verifying client identity, and ensuring all required sanction and terrorist list screens have been implemented, (this can include using e-Verification services such as Trulioo, Jumio etc).
+    * _Ongoing monitoring and other special measures_ are implemented based on the business risk assessment (enhanced measures to verify the identity, enhanced measures to conduct ongoing monitoring and any other enhanced measures to mitigate the risks identified).
+    * _Record keeping requirements._
+    * _Transaction reporting_ requirements, including all applicable report types, including, for example, the filing of suspicious transaction reports, terrorist property reports and large cash transactions reports.
 3. A **risk assessment** of your business activities and relationships,
 4. The development and maintenance of a **written ongoing compliance training program** for employees, agents, and others authorized to act on your behalf; and
 5. The institution and documentation of an effectiveness review of your compliance program (policies and procedures, risk assessment and training program) on a regular basis for the purpose of testing its overall effectiveness.
