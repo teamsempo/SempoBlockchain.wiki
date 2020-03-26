@@ -8,12 +8,12 @@ Sempo is issuing this memo to provide general information on certain factors tha
 **Crypto Synthetic Stablecoins** are ERC-20 stablecoins on the Ethereum blockchain to facilitate Transactions. These stablecoins are backed by over-collateralized with a digital asset such as Ethereum tokens (ETH) but are designed to track a national fiat currency (such as USD or kSH).
 
 ## Legal Classifications:
-**E-money**
+### E-money
 “E-money” generally means monetary value that can be stored electronically, issued against receipt of national currency and accepted as a means of payment by persons other than the issuer. This puts most of the stable coin-type synthetic assets under this definition and means that involved entities may be considered e-money issuers, therefore the regulator would expect an application for authorization (i.e. license, disclosure, registration, etc.). 
 
 It also implies establishing a local and incorporated entity, opening a bank account and undergoing scrutiny such as proving financially soundness, experience and technical qualifications, minimum systems and controls, appropriate audit in place, and compliance with the applicable provisions of the ruling Proceeds of Crime and Anti-Money Laundering Act.
 
-**Securities**
+### Securities
 If the nature of CICs implies investment of money and expectation of profits, it is quite possible that such assets may be considered to be securities or derivatives and the platform would be deemed to be a securities trading platform and would be subject to securities legislation. In some cases, the synthetic asset is clearly a security, for example, a tokenized security that carries rights traditionally attached to common shares such as voting rights and rights to receive dividends. 
 
 In other cases, the crypto asset is a derivative, for example a token that provides an option to acquire an asset in the future. Securities legislation may also apply to platforms that facilitate the buying and selling of CICs, including crypto assets that are commodities, because the user’s contractual right to the crypto asset may itself constitute a derivative. 
@@ -24,20 +24,19 @@ Platforms would not generally be subject to securities legislation if:
 
 The reason behind this logic is that following the immediate delivery of the asset, the user is not exposed to insolvency risk, fraud risk, performance risk or proficiency risk posed by the platform. In addition, without the immediate delivery, the used does not technically possess the asset, rather a right to the asses, which in turn is a definition of a derivative. 
 
-**Money Service Business (MSB) / Money Remittance Operations**
-
+### Money Service Business (MSB) / Money Remittance Operations
 It should be noted that many jurisdictions agree that accepting and transmitting anything of value that substitutes for currency normally makes a company a money transmitter, or a money service business. Overall, in many countries, given the broad wording and conservative reading of the money transfer legislation, and the wide interpretative powers of regulators in regards to what money or monetary value mean, there are always risks that issuing and using CICs may be seen as carrying on a licensable activity. Generally, it would entail obtaining a security consisting of a surety bond, getting ready for an on-site visit, passing the Fit and Proper test for key senior officers, and ensuring operations manuals are all in place (Accounting procedures, Management Information System, internal audit and controls, Anti-Money Laundering and Counter-Terrorism Financing (AML/CTF), data protection, risk management policies, etc.).
 
 In general, MSBs must comply with verification, record keeping, reporting and transaction monitoring requirements under the local regulations. Examples of these requirements include the filing of reports relating to currency in excess of USD$10,000 equivalent received in a trade or business, whenever applicable, general record keeping maintenance, and filing suspicious activities to the regulator. 
 
 In the absence of specific legislation or a well-defined guidance by a regulator, there is always some residual risk that the company may be seen by specific local regulators as engaging in a licensable activity by offering the CICs. If the regulatory position remains uncertain, it may be prudent to seek a ‘No action letter’ or ’Request for ruling’ from the respective regulator on the specific requirements by analyzing its business plan, and evaluating the flow of funds, as well as who has custody of the funds along the way. As an alternative, where licensing is required, it may be a good idea to obtain the applicable licenses or offer CICs through licensed third parties, and monitor the ever-changing regulatory landscape.
 
-**Foreign Exchange Dealer**
+### Foreign Exchange Dealer
 Finally, the exchange of a CIC to and from any other fiat or digital currency may be seen by the local governing body as providing a foreign exchange business. It is quite possible that a central bank or another regulator in charge at their discretion may designate cryptocurrency as a foreign currency and apply the existing fiat-based regulations to the selling, buying or converting of the CICs.
 
 In such cases, the business should expect that in addition to obtaining the mandatory license and paying levies, at a minimum, its volumes, spreads, limits and destinations of funds will have to be approved by the Central Bank or other local regulator. Like in any other instance, the company will have to have appropriate, sound and adequate internal control mechanisms and compliance programmes to comply with the requirements of the local AML/CTF regulation and other statutory obligations. 
 
-**AML/CTF**
+### AML/CTF
 As mentioned above, when dealing with CICs and other synthetic assets it is hard to avoid complying with the AML/CTF requirements. What it means is that the business should at least self regulate by following the best practices in preventing money laundering and terrorism financing. This means implementing a comprehensive and effective compliance program for meeting all of the reporting, record keeping, client identification and know-your-client requirements under the local Proceeds of Crime and AML/CTF associated regulations. 
 
 There are generally five required elements of a compliance program:
