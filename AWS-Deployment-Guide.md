@@ -9,7 +9,7 @@ TODO
 
 2. Confirm that the environment was created successfully (endpoint will not work yet).
 
-3. Go to elastic beanstalk config > modify software and create an environment variable called `DEPLOYMENT_NAME` with value `[Deployment_name]`, for example `acme`.
+3. Navigate to the elastic beanstalk configuration page and under the "modify software" subsection, create an environment variable called `DEPLOYMENT_NAME` with value `[Deployment_name]`, for example `acme`.
 
 4. In your config file set the APP_HOST to the url of the new instance, including http://
 
@@ -108,4 +108,8 @@ For reasonable general settings for `specific config` files, see `/config_files/
 
 4. Upload the configs and secrets files to your secret bucket
 
-5. Reboot the app. You should now be able to create an account
+## Redeploy and set instance size
+
+1. In the AWS Elastic Beanstalk console for your app, select `actions > Restart App Servers` to apply the new configs and secrets
+2. After the app has rebooted, Navigate to the elastic beanstalk configuration page and under the "Capacity" subsection, set the EC2 instance type to `t2.medium`. 
+3. The app should now function as expected!
