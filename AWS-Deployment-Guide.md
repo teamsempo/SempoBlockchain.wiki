@@ -1,8 +1,25 @@
 ## Create an S3 bucket to store secrets:
 TODO
 
+## Set up an Elastic Container Registry to store your Docker Images
+1. Install the [AWS CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
+
+2. In the IAM Management section of AWS, create a user called `ECR_BUILDER` with programatic access only.
+     - Attach the `AmazonEC2ContainerRegistryPowerUser` policy to the user. 
+     - Create and save the user's credentials to `~/.aws/credentials`
+
+2. Create an Elastic Container Registry using the most up-to-date [AWS Documentation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html)
+
+3. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
+
+4. Set an environ
+
+3. Run `build_ecs.sh` in the root directory to build and save your deployment docker images to AWS
+
 ## Create Application and Worker:
-1. Install the [AWS EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html). Then, in the root directory, run `eb create`.
+1. Install the [AWS EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html).
+
+2. In the root directory, run `eb create`.
     - Suggested name is blockchain-app-[Deployment_name]
     - Enter DNS CNAME prefix - Default
     - Choose application load balancer
