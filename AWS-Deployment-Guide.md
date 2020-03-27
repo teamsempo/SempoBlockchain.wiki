@@ -1,6 +1,3 @@
-## Create an S3 bucket to store secrets:
-TODO
-
 ## Set up an Elastic Container Registry to store your Docker Images
 1. Install the [AWS CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 
@@ -8,13 +5,41 @@ TODO
      - Attach the `AmazonEC2ContainerRegistryPowerUser` policy to the user. 
      - Create and save the user's credentials to `~/.aws/credentials`
 
-2. Create an Elastic Container Registry using the most up-to-date [AWS Documentation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html)
+3. Create an Elastic Container Registry using the most up-to-date [AWS Documentation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html)
 
-3. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
+4. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
 
-4. Set an environ
+5. Run `build_ecs.sh` in the root directory to build and save your deployment docker images to AWS
 
-3. Run `build_ecs.sh` in the root directory to build and save your deployment docker images to AWS
+## Create an S3 bucket to store secrets:
+1. In the S3 Management console, create a new bucket called `ctp-prod-secrets`. Make sure the bucket has **no** public access
+2. In the IAM Management section of AWS, create a policy that provides read access to the secrets bucket. The following JSON policy will achieve this:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:ListBucket"
+            ],
+            "Resource": "arn:aws:s3:::ctp-prod-secrets"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:PutObject",
+                "s3:GetObject",
+                "s3:PutObjectAcl",
+                "s3:ListObject"
+            ],
+            "Resource": "arn:aws:s3:::ctp-prod-secrets/*"
+        }
+    ]
+}
+```
+
+2. Create a new roll called `EC2_WITH_SECRETS_ACCESS`, and attach the policy you created.
 
 ## Create Application and Worker:
 1. Install the [AWS EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html).
@@ -24,27 +49,27 @@ TODO
     - Enter DNS CNAME prefix - Default
     - Choose application load balancer
 
-2. Confirm that the environment was created successfully (endpoint will not work yet).
+3. Confirm that the environment was created successfully (endpoint will not work yet).
 
-3. Navigate to the elastic beanstalk configuration page and under the "modify software" subsection, create an environment variable called `DEPLOYMENT_NAME` with value `[Deployment_name]`, for example `acme`.
+4. Navigate to the elastic beanstalk configuration page and under the "modify software" subsection, create an environment variable called `DEPLOYMENT_NAME` with value `[Deployment_name]`, for example `acme`.
 
-4. In your config file set the APP_HOST to the url of the new instance, including http://
+5. In your config file set the APP_HOST to the url of the new instance, including http://
 
-5. Navigate to the EC2 console, select the instance and note down the instance id
+6. Navigate to the EC2 console, select the instance and note down the instance id
 
-6. Note down the security group for the NON load balancer.
+7. Note down the security group for the NON load balancer.
 
-7. For the instance select modify, and choose ‘Attach/replace IAM role’. Apply `EC2_WITH_SECRETS_ACCESS`
+8. For the instance select modify, and choose ‘Attach/replace IAM role’. Apply `EC2_WITH_SECRETS_ACCESS`
 
-8. In the EC2 sidebar, select load balancers, find the load balancer with the matching instance id
+9. In the EC2 sidebar, select load balancers, find the load balancer with the matching instance id
 
-9. Under listeners, choose edit and then add an https listener with a `*.[your_domain]` ssl cert
+10. Under listeners, choose edit and then add an https listener with a `*.[your_domain]` ssl cert
 
-10. Forward incoming traffic to the same target group used for http traffic.
+11. Forward incoming traffic to the same target group used for http traffic.
 
-11. Add the https port to the load balancer security group.
+12. Add the https port to the load balancer security group.
 
-12. In route 53, point an A record alias to the new endpoint.
+13. In route 53, point an A record alias to the new endpoint.
 
 ## Create SQL Database
 1. In RDS, launch a postgres instance
