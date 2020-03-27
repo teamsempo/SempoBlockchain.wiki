@@ -10,6 +10,7 @@ This is an overview of how to deploy the Sempo platform using Amazon Web Service
 3. Create an Elastic Container Registry using the most up-to-date [AWS Documentation](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html)
 
 4. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
+5. Note down the region that ECR is being used in, and set it as an environment variable called `ECR_REGION`
 
 5. Run `build_ecs.sh` in the root directory to build and save your deployment docker images to AWS
 
