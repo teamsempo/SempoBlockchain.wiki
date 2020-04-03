@@ -12,7 +12,7 @@ This is an overview of how to deploy the Sempo platform using Amazon Web Service
 4. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
 5. Note down the region that ECR is being used in, and set it as an environment variable called `ECR_REGION`
 
-5. Run `build_ecs.sh` in the root directory to build and save your deployment docker images to AWS
+5. Run `prepare_aws_deploy.sh` in the root directory to build and save your deployment docker images to AWS
 
 ## Create an S3 bucket to store secrets:
 1. In the S3 Management console, create a new bucket called `ctp-prod-secrets`. Make sure the bucket has **no** public access
@@ -158,3 +158,7 @@ For reasonable general settings for `specific config` files, see `/config_files/
 1. In the AWS Elastic Beanstalk console for your app, select `actions > Restart App Servers` to apply the new configs and secrets
 2. After the app has rebooted, Navigate to the elastic beanstalk configuration page and under the "Capacity" subsection, set the EC2 instance type to `t2.medium`. 
 3. The app should now function as expected!
+
+## To update your build:
+1. Run `prepare_aws_deploy.sh` again
+2. When this complete, run `eb deploy`
