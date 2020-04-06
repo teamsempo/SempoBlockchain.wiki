@@ -64,15 +64,15 @@ This is an overview of how to deploy the Sempo platform using Amazon Web Service
 
 8. For the instance select modify, and choose ‘Attach/replace IAM role’. Apply `EC2_WITH_SECRETS_ACCESS`
 
-9. In the EC2 sidebar, select load balancers, find the load balancer with the matching instance id
+9. In the EC2 sidebar, select load balancers, find the load balancer with the matching instance id. Note down the load balancer's endoing.
 
-10. Under listeners, choose edit and then add an https listener with a `*.[your_domain]` ssl cert
+10. Under listeners, choose edit and then add an https listener with a `*.[your_domain]` ssl cert. If you are NOT using AWS Route 53, you will first need to [import your certificate](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html)
 
 11. Forward incoming traffic to the same target group used for http traffic.
 
 12. Add the https port to the load balancer security group.
 
-13. In route 53, point an A record alias to the new endpoint.
+13. If you are using AWS Route 53, point an A record alias to the load-balancer endpoint. Otherwise, point a CNAME record at the endpoint.
 
 ## Create SQL Database
 1. In RDS, launch a postgres instance
