@@ -162,3 +162,20 @@ For reasonable general settings for `specific config` files, see `/config_files/
 ## To update your build:
 1. Run `prepare_aws_deploy.sh` again
 2. When this complete, run `eb deploy`
+
+## To use Circle CI as a deployment pipeline:
+1. In the AWS IAM Console, create a user called `CircleCI` with programmatic access only. 
+     - Attach the `AWSElasticBeanstalkFullAccess` policy to the user. 
+     - Note down the access key and its associated ID
+3. Create an account at [Circle CI](https://circleci.com/)
+4. Add your Sempo Blockchain Repo as a project, choosing the manual setup options (we already have appropriate config files in the repo)
+4. Navigate to the "Environment Variables" section under "Project Settings"
+5. Create the following environment variables:
+    - `AWS_ACCESS_KEY_ID`: The access key id for the `CircleCI` user 
+    - `AWS_SECRET_ACCESS_KEY`: The access key secret for the `CircleCI` user
+    - `DEPLOY_APPLICATION_NAME`: The name of your Elastic Beanstalk Application
+    - `DEPLOY_ENV`: The name of the specific Elastic Beanstalk Application environment to deploy to (eg staging or production)
+   - `DEPLOY_REGION`: The Elastic Beanstalk Region
+   - `REPOSITORY_REGION`: The Elastic Container Repository Region
+   - `REPOSITORY_URI`: : The Elastic Container Repository URI
+6. Create a new branch: Circle CI Should now run on the branch. Note that only the `master` branch will deploy to elastic beanstalk
