@@ -1,5 +1,21 @@
 This is an overview of how to deploy the Sempo platform using Amazon Web Services (AWS). It utilises Amazon's Elastic Beanstalk for deploying Sempo inside docker-compose.
 
+### General Minimum Hardware Requirements:
+**A Burstable (t-class) Medium EC2 Instance**
+A deployment of the Sempo platform uses at least 3 docker containers.
+- The NGINX server
+- The main python app
+- The Ethereum worker (running two workers for high and low priority tasks is HIGHLY recommended)
+For loads of up to 5000 daily users, we've found a single medium instance running all containers is the most cost-effective and flexible approach.
+
+**A Burstable (t-class) Medium RDS Postgres Instance**
+Under most regular operation, Sempo only requires a small database. However during mass-disbursement operations and other high-use periods, the Ethereum Workers may open hundreds of connections to the database. During these periods a medium sized  database server is required to prevent latency. 
+
+**A Burstable (t-class) Small Elasticache Redis Instance**
+We use Redis as a message broker between works and the main python app. Load on the message broker tends not to be the main bottleneck, and so a small instance is normally sufficient.
+
+While costs will vary significantly depending on launch regions, and inclusion of other services such as load balancers and storage, a setup similar to the one above will cost APPROXIMATELY $1000 USD a month in aggregate.
+
 ## Set up an Elastic Container Registry to store your Docker Images
 1. Install the [AWS CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
 
