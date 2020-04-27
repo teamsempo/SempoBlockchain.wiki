@@ -14,7 +14,7 @@ Under most regular operation, Sempo only requires a small database. However duri
 **A Burstable (t-class) Small Elasticache Redis Instance**  
 We use Redis as a message broker between works and the main python app. Load on the message broker tends not to be the main bottleneck, and so a small instance is normally sufficient.
 
-** Total Costs**  
+_**Total Costs**_   
 While costs will vary significantly depending on launch regions, and inclusion of other services such as load balancers and storage, a setup similar to the one above will cost APPROXIMATELY $1000 USD a month in aggregate.
 
 ## Set up an Elastic Container Registry to store your Docker Images
