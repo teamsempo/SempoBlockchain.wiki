@@ -32,8 +32,9 @@ While costs will vary significantly depending on launch regions, and inclusion o
 5. Run `prepare_aws_deploy.sh` in the root directory to build and save your deployment docker images to AWS
 
 ## Create an S3 bucket to store secrets:
-1. In the S3 Management console, create a new bucket called `ctp-prod-secrets`. Make sure the bucket has **no** public access
-2. In the IAM Management section of AWS, create a policy that provides read access to the secrets bucket. The following JSON policy will achieve this:
+1. In the KMS console, create a new managed symmetric key named `sempo-secrets`
+2. In the S3 Management console, create a new bucket called `sempo-secrets`. Make sure the bucket has **no** public access
+3. In the IAM Management section of AWS, create a policy that provides read access to the secrets bucket. The following JSON policy will achieve this:
 ```
 {
     "Version": "2012-10-17",
@@ -59,7 +60,15 @@ While costs will vary significantly depending on launch regions, and inclusion o
 }
 ```
 
-2. Create a new roll called `EC2_WITH_SECRETS_ACCESS`, and attach the policy you created.
+4. Create a new roll called `EC2_WITH_SECRETS_ACCESS`. The role should be copy of aws-elasticbeanstalk-ec2-role. This means an EC2 Service with Policies:
+- AWSElasticBeanstalkWebTier
+- AmazonS3ReadOnlyAccess
+- AWSElasticBeanstalkMulticontainerDocker
+- AmazonEC2ContainerServiceforEC2Role
+- AWSElasticBeanstalkWorkerTier
+Additionally, attach the policy you created in step 3
+
+5. Navigate back to the KMS console and attach the role as a user of the key you created 
 
 ## Create Application and Worker:
 1. Install the [AWS EB CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html).
@@ -168,7 +177,8 @@ For reasonable general settings for `specific config` files, see `/config_files/
 
 3. For the `common secrets` file, set the AWS `ses_key_id` and `ses_secret` to keys obtained for [Amazon SES](https://aws.amazon.com/ses/)
 
-4. Upload the configs and secrets files to your secret bucket
+4. Upload the configs and secrets files to your secret bucket.
+5. **For Secrets file, encrypt the file using the KMS key created in the 'Create an S3 Bucket With Secrets Access' section**
 
 ## Redeploy and set instance size
 
