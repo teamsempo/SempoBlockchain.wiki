@@ -29,7 +29,7 @@ While costs will vary significantly depending on launch regions, and inclusion o
 4. Note down the repository URI, and set it as an environment variable called `REPOSITORY_URI`
 5. Note down the region that ECR is being used in, and set it as an environment variable called `ECR_REGION`
 
-5. Run `./devtools/prepare_aws_deploy.sh` in the root directory to build and save your deployment docker images to AWS
+5. Run `./devtools/prepare_aws_deploy.sh` in to build and save your deployment docker images to AWS
 
 ## Create an S3 bucket to store secrets:
 1. In the KMS console, create a new managed symmetric key named `sempo-secrets`
