@@ -15,7 +15,8 @@ Under most regular operation, Sempo only requires a small database. However duri
 We use Redis as a message broker between works and the main python app. Load on the message broker tends not to be the main bottleneck, and so a small instance is normally sufficient.
 
 _**Total Costs**_   
-While costs will vary significantly depending on launch regions, and inclusion of other services such as load balancers and storage, a setup similar to the one above will cost APPROXIMATELY $1000 USD a month in aggregate.
+* AWS Costs: While costs will vary significantly depending on launch regions, and inclusion of other services such as load balancers and storage, a setup similar to the one above will cost APPROXIMATELY $1000 USD a month in aggregate.
+* Gas Costs: Setting up an account uses approximately 100k Gas and each transfer uses 50k Gas. As a scaling solution, we currently use the xDai side chain on the [POA Network](https://www.poa.network/). So for 250k payments a quarter, the rough cost is $22 USD. 
 
 ## Set up an Elastic Container Registry to store your Docker Images
 1. Install the [AWS CLI](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/eb-cli3-install.html)
